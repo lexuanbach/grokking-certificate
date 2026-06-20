@@ -1,0 +1,322 @@
+{
+  "s_gamma_sensitivity": {
+    "config": {
+      "n": 12,
+      "d": 60,
+      "lam": 0.02,
+      "sc": 8.0
+    },
+    "t_acc50": 328.9999999998,
+    "t_star": 327.31435514371753,
+    "s_true": 0.7169252981118646,
+    "decay_per_step": 0.006018072325563021,
+    "s_misestimate": [
+      {
+        "s_factor": 0.5,
+        "t_forecast": 212.1367462579298,
+        "abs_err_steps": 116.86325374187024,
+        "analytic_shift": -115.17760888576524
+      },
+      {
+        "s_factor": 0.7,
+        "t_forecast": 268.04704750041685,
+        "abs_err_steps": 60.95295249938317,
+        "analytic_shift": -59.26730764329319
+      },
+      {
+        "s_factor": 1.0,
+        "t_forecast": 327.3143551436656,
+        "abs_err_steps": 1.685644856134445,
+        "analytic_shift": 0.0
+      },
+      {
+        "s_factor": 1.5,
+        "t_forecast": 394.6889372645039,
+        "abs_err_steps": 65.6889372647039,
+        "analytic_shift": 67.3745821209005
+      },
+      {
+        "s_factor": 2.0,
+        "t_forecast": 442.49196402940146,
+        "abs_err_steps": 113.49196402960143,
+        "analytic_shift": 115.17760888576524
+      }
+    ],
+    "max_dev_from_analytic_steps": 6.215827852429356e-11,
+    "finite_sample_s": [
+      {
+        "n_unlabeled": 10,
+        "s_hat_mean": 0.7019646256517404,
+        "s_true": 0.7169252981118646,
+        "t_forecast_abs_err_mean": 43.27620161659355,
+        "t_forecast_abs_err_sd": 50.95064947063929
+      },
+      {
+        "n_unlabeled": 25,
+        "s_hat_mean": 0.7153084639954189,
+        "s_true": 0.7169252981118646,
+        "t_forecast_abs_err_mean": 41.99871323083782,
+        "t_forecast_abs_err_sd": 30.14655965472723
+      },
+      {
+        "n_unlabeled": 50,
+        "s_hat_mean": 0.7101822192929627,
+        "s_true": 0.7169252981118646,
+        "t_forecast_abs_err_mean": 17.08482285082333,
+        "t_forecast_abs_err_sd": 9.857204817421678
+      },
+      {
+        "n_unlabeled": 100,
+        "s_hat_mean": 0.7005328794221245,
+        "s_true": 0.7169252981118646,
+        "t_forecast_abs_err_mean": 15.795099607606735,
+        "t_forecast_abs_err_sd": 10.844379073065822
+      },
+      {
+        "n_unlabeled": 400,
+        "s_hat_mean": 0.6981706438239292,
+        "s_true": 0.7169252981118646,
+        "t_forecast_abs_err_mean": 7.455386942374721,
+        "t_forecast_abs_err_sd": 7.157609392618678
+      }
+    ],
+    "note": "t* depends on s and gamma only through ln(s/gamma); a factor-c misestimate of s shifts the forecast by ln(c)/decay steps (logarithmic, mild), and s estimated from a finite unlabeled sample converges so the certificate stays train-side"
+  },
+  "deep_linear": {
+    "config": {
+      "n": 12,
+      "d": 60,
+      "lam": 0.02,
+      "sc": 8.0,
+      "h": 8,
+      "lr": 0.05,
+      "steps": 30000
+    },
+    "grokked": true,
+    "t_acc50": 1412.9999999996,
+    "t_Bcross": 1409.4564161612125,
+    "certificate_abs_err_steps": 3.543583838387576,
+    "certificate_rel_err": 0.0025078441885269492,
+    "max_rel_err_vs_geometric": 0.45747538538369265,
+    "note": "in a two-layer linear net the end-to-end null-space certificate still forecasts the transition (crosses near the test-accuracy jump), but its decay departs from the one-layer geometric closed form -- the certificate idea extends, the exact (1-lr*lambda)^k form is one-layer-specific"
+  },
+  "s_covariate_shift": {
+    "config": {
+      "n": 12,
+      "d": 60,
+      "lam": 0.02,
+      "sc": 8.0
+    },
+    "t_acc50": 328.9999999998,
+    "s_true": 0.7169252981118646,
+    "scale_matched_shifts": [
+      {
+        "shift": "anisotropic cond=1",
+        "scale_matched": true,
+        "s_ratio": 0.9882905413739154,
+        "abs_err_steps": 3.6428420466596663
+      },
+      {
+        "shift": "anisotropic cond=5",
+        "scale_matched": true,
+        "s_ratio": 0.9544614432867845,
+        "abs_err_steps": 9.43032268349009
+      },
+      {
+        "shift": "anisotropic cond=25",
+        "scale_matched": true,
+        "s_ratio": 0.9613302308866022,
+        "abs_err_steps": 8.238789177218734
+      },
+      {
+        "shift": "heavy-tailed",
+        "scale_matched": true,
+        "s_ratio": 1.1021657667082971,
+        "abs_err_steps": 14.478521618755451
+      }
+    ],
+    "max_err_scale_matched": 14.478521618755451,
+    "scale_mismatched": [
+      {
+        "probe_scale": 0.5,
+        "s_ratio": 0.4857481588619926,
+        "abs_err_steps": 121.66841375112068,
+        "analytic_shift": 115.17760888576524
+      },
+      {
+        "probe_scale": 2.0,
+        "s_ratio": 1.9944541089127368,
+        "abs_err_steps": 113.03055427436266,
+        "analytic_shift": 115.17760888576524
+      }
+    ],
+    "note": "under scale-preserving covariate shift the unlabeled estimate of s, and hence the forecast, is essentially unchanged; a probe scale mismatch by c moves it by ln(c)/decay"
+  },
+  "deep_linear_sweep": {
+    "grid": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "hs": [
+        4,
+        8,
+        16
+      ]
+    },
+    "n_grokked": 18,
+    "n_runs": 18,
+    "cert_abs_err_mean": 8.809887913051764,
+    "cert_abs_err_ci": [
+      4.89551509832169,
+      13.168201347160034
+    ],
+    "cert_abs_err_max": 28.66434879894905,
+    "geo_dep_mean": 34.76516717179351,
+    "geo_dep_ci": [
+      31.585905784226366,
+      37.80456612556709
+    ],
+    "note": "across seeds and widths the two-layer-linear certificate keeps forecasting the transition to a few steps while its decay departs from the one-layer geometric form"
+  },
+  "lr_init_dependence": {
+    "config": {
+      "n": 12,
+      "d": 60,
+      "lam": 0.02
+    },
+    "lr_sweep": [
+      {
+        "lr": 0.1,
+        "t_acc50": 988.9999999996,
+        "t_star_pred": 983.9155018647701
+      },
+      {
+        "lr": 0.2,
+        "t_acc50": 493.9999999998,
+        "t_star_pred": 491.46480696422816
+      },
+      {
+        "lr": 0.3,
+        "t_acc50": 328.9999999998,
+        "t_star_pred": 327.31435514371753
+      },
+      {
+        "lr": 0.4,
+        "t_acc50": 246.49999999995,
+        "t_star_pred": 245.23896359446866
+      }
+    ],
+    "init_sweep": [
+      {
+        "init_scale": 4.0,
+        "t_acc50": 213.9999999998,
+        "t_star_pred": 212.13674625795235
+      },
+      {
+        "init_scale": 8.0,
+        "t_acc50": 328.9999999998,
+        "t_star_pred": 327.31435514371753
+      },
+      {
+        "init_scale": 16.0,
+        "t_acc50": 443.9999999998,
+        "t_star_pred": 442.4919640294828
+      },
+      {
+        "init_scale": 32.0,
+        "t_acc50": 559.3333333332889,
+        "t_star_pred": 557.6695729152481
+      }
+    ],
+    "max_rel_err_vs_closed_form": 0.008783267277899976,
+    "lr_halving_tstar_ratio": 2.004056795131441,
+    "note": "the measured transition tracks the closed form across lr and init scale; at fixed lambda, halving lr roughly doubles t* and the init scale shifts t* logarithmically, so timing is governed by lr and init, not by lambda alone"
+  },
+  "gini_velocity_robustness": {
+    "n_runs": 15,
+    "grid": [
+      {
+        "k": 1,
+        "stride": 1,
+        "mean_lead": -283.3333333333333,
+        "frac_at_or_before_onset": 0.7333333333333333
+      },
+      {
+        "k": 1,
+        "stride": 2,
+        "mean_lead": -266.6666666666667,
+        "frac_at_or_before_onset": 0.8
+      },
+      {
+        "k": 1,
+        "stride": 3,
+        "mean_lead": -583.3333333333334,
+        "frac_at_or_before_onset": 0.8
+      },
+      {
+        "k": 3,
+        "stride": 1,
+        "mean_lead": -466.6666666666667,
+        "frac_at_or_before_onset": 0.9333333333333333
+      },
+      {
+        "k": 3,
+        "stride": 2,
+        "mean_lead": -566.6666666666666,
+        "frac_at_or_before_onset": 0.9333333333333333
+      },
+      {
+        "k": 3,
+        "stride": 3,
+        "mean_lead": -533.3333333333334,
+        "frac_at_or_before_onset": 0.8
+      },
+      {
+        "k": 5,
+        "stride": 1,
+        "mean_lead": -500.0,
+        "frac_at_or_before_onset": 0.7333333333333333
+      },
+      {
+        "k": 5,
+        "stride": 2,
+        "mean_lead": -433.3333333333333,
+        "frac_at_or_before_onset": 0.8666666666666667
+      },
+      {
+        "k": 5,
+        "stride": 3,
+        "mean_lead": -783.3333333333334,
+        "frac_at_or_before_onset": 0.7333333333333333
+      },
+      {
+        "k": 7,
+        "stride": 1,
+        "mean_lead": -583.3333333333334,
+        "frac_at_or_before_onset": 0.8666666666666667
+      },
+      {
+        "k": 7,
+        "stride": 2,
+        "mean_lead": -700.0,
+        "frac_at_or_before_onset": 0.8
+      },
+      {
+        "k": 7,
+        "stride": 3,
+        "mean_lead": -983.3333333333334,
+        "frac_at_or_before_onset": 0.7333333333333333
+      }
+    ],
+    "mean_lead_lo": -983.3333333333334,
+    "mean_lead_hi": -266.6666666666667,
+    "frac_before_min": 0.7333333333333333,
+    "all_anticipate": true,
+    "note": "across smoothing windows and logging strides the Gini-velocity probe keeps a negative mean lead and fires at/before onset for most runs -- the anticipation is not an artefact of one smoothing or sampling choice"
+  }
+}

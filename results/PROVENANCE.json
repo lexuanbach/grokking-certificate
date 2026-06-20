@@ -1,0 +1,23 @@
+{
+  "env": {
+    "python": "3.14.6",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.4.6",
+    "torch": "2.12.0"
+  },
+  "sha256": {
+    "claims.tex": "94b76c7ad911d87cb4722716679fb98417a38d23faa3d54338138f199384bb01",
+    "empirical.json": "c42bf9ca7a67709843fd4daae60de6258521cad5452cd5f00b5aac5cf623aabe",
+    "empirical_traces.json": "25f506b8145b889900490f0de088322e6a832917d23e2089b1d4e971de49800e",
+    "feature_signal.json": "54fba42bc1cceff65a6f52e5eb4a1255d1d1d1c92740ab39f795d5e433b400a8",
+    "feature_traces.json": "d41e697ca52b59beb6bfed3964e0da777ad978851a9035070ffdc9d425ad60ca",
+    "ntk_poc_s12.json": "9e5c4ef60d4c7960a0fc6a74ae42d58a180c803cdb91a5f8837e34ce42f17af5",
+    "ntk_poc_s20.json": "900f6d4fac3ef076426e14699ce1b8827a0e56cec44b473f6df5e401befb8249",
+    "ntk_poc_s6.json": "f87e1659f714608579f5c879c27d60889df203277f0cfce481ddf4aa6ba00242",
+    "provable.json": "5746265d2caa4e7e2c9f0526d6cc9f7cf074976d682d9f1872ff397a098e5a15",
+    "sensitivity.json": "8ec6a69a0ddd462e9fa0002c68b9a78416478e26ee562ae531049dac185493d0",
+    "table_feature.tex": "ee9cdca0312b32b89c534fe97b6e2f0eedbced5fee91212e89bcbdd316d1829c",
+    "table_provable.tex": "524ecf2432981a4d61f9b178b3b34f517c7167d58dd2bbfee5301eecac07de4b",
+    "table_xtask.tex": "76719d07abd06e6f917d36ac71959eb0b865ebf9007a977ccbc8512af8a78317"
+  }
+}
